@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "test-plugin",
+  "version": "0.1.0",
+  "description": "Injects a floating page assistant panel and sends compact page context to an OpenAI-compatible model.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "options_page": "src/options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/content-script.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "test-plugin"
+  }
+}

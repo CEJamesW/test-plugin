@@ -1,0 +1,12 @@
+{
+  "name": "test-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "smoke:chrome": "node scripts/smoke-chrome-extension.mjs",
+    "verify": "npm test && node scripts/verify-extension.mjs"
+  },
+  "devDependencies": {}
+}
